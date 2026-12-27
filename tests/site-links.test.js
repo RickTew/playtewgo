@@ -14,3 +14,11 @@ for (const page of ['index.html', 'play/index.html']) {
     }
   });
 }
+
+// TEWGO sells nothing since 2026-12-27. The tip on the home page is not a sale.
+test('no page offers anything for sale', () => {
+  for (const page of ['index.html', 'about.html', 'contact.html', 'terms.html', 'privacy.html', 'play/index.html', 'play/game.js']) {
+    const text = readFileSync(new URL(`../${page}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /\$2\.59|Unlock all worlds|unlock code|startCheckout/i, page);
+  }
+});
